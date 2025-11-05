@@ -108,20 +108,25 @@ if __name__ == "__main__":
             print(f"     {example['ja']}")
 
         print(f"\n【語源】")
-        print(f"  {word_info['etymology']}")
+        if 'etymology' in word_info:
+            print(f"  {word_info['etymology']}")
+        else:
+            print(f"  情報なし")
 
-        print(f"\n【活用形】")
-        conj = word_info['conjugations']
-        print(f"  現在形: {conj['present']}")
-        print(f"  過去形: {conj['past']}")
-        print(f"  過去分詞: {conj['past_participle']}")
-        print(f"  現在分詞: {conj['present_participle']}")
+        if 'conjugations' in word_info:
+            print(f"\n【活用形】")
+            conj = word_info['conjugations']
+            print(f"  現在形: {conj['present']}")
+            print(f"  過去形: {conj['past']}")
+            print(f"  過去分詞: {conj['past_participle']}")
+            print(f"  現在分詞: {conj['present_participle']}")
 
-        print(f"\n【関連語】")
-        rel = word_info['related_words']
-        print(f"  類義語: {', '.join(rel['synonyms'])}")
-        print(f"  対義語: {', '.join(rel['antonyms'])}")
-        print(f"  派生語: {', '.join(rel['derivatives'])}")
+        if 'related_words' in word_info:
+            print(f"\n【関連語】")
+            rel = word_info['related_words']
+            print(f"  類義語: {', '.join(rel['synonyms'])}")
+            print(f"  対義語: {', '.join(rel['antonyms'])}")
+            print(f"  派生語: {', '.join(rel['derivatives'])}")
 
     except Exception as e:
         print(f"エラーが発生しました: {e}")
